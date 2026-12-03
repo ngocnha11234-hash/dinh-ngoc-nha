@@ -3,24 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đinh Ngọc Nhã — Filmmaker • Editor</title>
-    
-    <!-- Google Fonts -->
+    <title>Đinh Ngọc Nhã — Video Editor • Filmmaker</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;1,6..96,700&family=Cinzel:wght@600;700&family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --accent-gold: #f3c649;
-            --accent-glow: #ffd700;
-            --bg-card: rgba(18, 18, 26, 0.7);
-            --border-subtle: rgba(255, 215, 0, 0.18);
-            --border-glow: rgba(243, 198, 73, 0.6);
-            --text-main: #f5f5fa;
-            --text-muted: #a0a0b8;
-            --font-main: 'Plus Jakarta Sans', sans-serif;
-            --font-display: 'Montserrat', sans-serif;
+            --accent-warm: #f7d388;
+            --accent-glow: rgba(247, 211, 136, 0.72);
+            --ink-main: #141518;
+            --ink-muted: #4b4e57;
+            --border-frame: #131418;
+            --font-main: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-floor-serif: 'Cormorant Garamond', Georgia, serif;
         }
 
         * {
@@ -28,958 +25,2269 @@
             padding: 0;
             box-sizing: border-box;
             font-family: var(--font-main);
-            scroll-behavior: smooth;
         }
 
-        body {
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-color: #06060a;
-            position: relative;
-        }
-
-        body.intro-active {
-            overflow: hidden;
-        }
-
-        /* ===== GLOBAL BACKGROUND ===== */
-        .global-bg {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            object-fit: cover;
-            object-position: center;
-            z-index: -2;
-            filter: brightness(0.6) contrast(1.15) saturate(1.1);
-        }
-
-        .global-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: radial-gradient(circle at 50% 20%, rgba(20, 15, 35, 0.3) 0%, rgba(6, 6, 10, 0.94) 80%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* ===== INTRO SCREEN OVERLAY ===== */
-        .intro-screen {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100vh;
-            z-index: 2000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: rgba(6, 6, 10, 0.95);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
-        }
-
-        .intro-screen.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .intro-content {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .intro-tag {
-            font-size: 0.8rem;
-            letter-spacing: 6px;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            margin-bottom: 18px;
-            font-weight: 700;
-            background: linear-gradient(90deg, #f3c649, #ffe89e);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .intro-title {
-            font-family: var(--font-display);
-            font-size: clamp(3rem, 7vw, 5.8rem);
-            font-weight: 900;
-            letter-spacing: 5px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-shadow: 0 0 35px rgba(243, 198, 73, 0.5);
-        }
-
-        .intro-sub {
-            font-size: 0.8rem;
-            letter-spacing: 5px;
-            color: rgba(255, 255, 255, 0.7);
-            text-transform: uppercase;
-            font-weight: 500;
-        }
-
-        .enter-btn {
-            margin-top: 32px;
-            padding: 15px 42px;
-            background: linear-gradient(135deg, rgba(243, 198, 73, 0.15) 0%, rgba(253, 224, 137, 0.05) 100%);
-            border: 1px solid var(--accent-gold);
-            color: var(--accent-gold);
-            font-size: 0.8rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            font-weight: 800;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 0 25px rgba(243, 198, 73, 0.25);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .enter-btn:hover {
-            background: var(--accent-gold);
-            color: #06060a;
-            box-shadow: 0 0 40px rgba(243, 198, 73, 0.8);
-            transform: translateY(-3px) scale(1.02);
-        }
-
-        /* ===== NAVBAR ===== */
-        .navbar {
-            position: fixed;
-            top: 0; left: 0;
+        html, body {
             width: 100%;
-            padding: 22px 50px;
+            height: 100vh;
+            overflow: hidden;
+            overscroll-behavior: none;
+            background-color: #14161c;
+            color: #ffffff;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ===== THANH ĐIỀU HƯỚNG TRÊN CÙNG ===== */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58px;
+            padding: 0 3.5vw;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            background: linear-gradient(to bottom, rgba(6,6,10,0.9) 0%, rgba(6,6,10,0) 100%);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(12, 13, 16, 0.78), transparent);
         }
 
-        .nav-logo {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-            text-decoration: none;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 0.75rem;
+        .brand-mark {
+            font-size: clamp(0.75rem, 1vw, 0.92rem);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 2.2px;
+            color: rgba(255, 255, 255, 0.96);
             text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px; left: 0;
-            width: 0; height: 2px;
-            background: var(--accent-gold);
-            transition: width 0.3s ease;
-            border-radius: 2px;
-        }
-
-        .nav-links a:hover { color: #fff; }
-        .nav-links a:hover::after { width: 100%; }
-
-        /* ===== HERO HEADER ===== */
-        .hero {
-            position: relative;
-            width: 100%;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-        }
-
-        .hero-content { z-index: 2; padding: 0 20px; }
-
-        .hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-            font-weight: 900;
-            letter-spacing: 6px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-shadow: 0 0 35px rgba(243, 198, 73, 0.5);
-        }
-
-        /* ===== CLIENTS MARQUEE ===== */
-        .clients-marquee-container {
-            width: 100%;
-            overflow: hidden;
-            position: relative;
-            padding: 15px 0;
-            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-        }
-
-        .clients-marquee-track {
-            display: flex;
-            gap: 75px;
-            width: max-content;
-            animation: scrollRight 28s linear infinite;
-        }
-
-        .clients-marquee-container:hover .clients-marquee-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes scrollRight {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0%); }
-        }
-
-        .brand-text {
-            font-size: 1.25rem;
-            color: rgba(255, 255, 255, 0.65);
-            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
             white-space: nowrap;
-            transition: all 0.3s ease;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            background: rgba(18, 19, 22, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e4e4e7;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            display: inline-flex;
+            transition: all 0.25s ease;
+        }
+
+        .nav-pill.active,
+        .nav-pill:hover {
+            background: var(--accent-warm);
+            color: #111215;
+            border-color: var(--accent-warm);
+            font-weight: 700;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        /* ===== NỀN TƯỜNG CỐ ĐỊNH (ĐỨNG YÊN KHI VUỐT TRANH) ===== */
+        .fixed-gallery-room {
+            position: fixed;
+            inset: 0;
+            display: flex;
             align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .brand-text:hover {
-            color: var(--accent-gold);
-            text-shadow: 0 0 20px var(--accent-gold);
-            transform: scale(1.05);
+        .fixed-gallery-room img {
+            width: min(100vw, 177.78vh);
+            height: min(100vh, 56.25vw);
+            object-fit: fill;
+            display: block;
         }
 
-        /* Brand Typography Styles */
-        .brand-lv { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 7px; }
-        .brand-lacoste { font-family: 'Montserrat', sans-serif; font-weight: 800; letter-spacing: 5px; }
-        .brand-th { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: 4px; }
-        .brand-ck { font-family: 'Montserrat', sans-serif; font-weight: 400; letter-spacing: 8px; }
-        .brand-comfort { font-family: 'Cinzel', serif; font-style: italic; font-weight: 700; letter-spacing: 3px; }
-        .brand-sony { font-family: 'Bodoni Moda', 'Times New Roman', serif; font-weight: 700; letter-spacing: 8px; font-size: 1.3rem; }
-        .brand-samsung { font-family: 'Montserrat', 'Helvetica Neue', sans-serif; font-weight: 900; letter-spacing: 5px; font-size: 1.2rem; }
+        /* ===== DÒNG CHỮ DƯỚI SÀN CỐ ĐỊNH CHO CẢ 4 FRAME (KHÔNG BIẾN MẤT) ===== */
+        .fixed-floor-layer {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 5;
+        }
 
-        /* ===== MAIN CONTAINER & CARDS ===== */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px 100px 24px;
+        .fixed-floor-stage {
+            position: relative;
+            width: min(100vw, 177.78vh);
+            height: min(100vh, 56.25vw);
+        }
+
+        .floor-collab-caption {
+            position: absolute;
+            top: 81.2%;
+            left: 50%;
+            transform: translateX(-50%) perspective(720px) rotateX(22deg);
+            transform-origin: center top;
+            text-align: center;
+            pointer-events: none;
+            user-select: none;
+            width: 72%;
+        }
+
+        .floor-collab-caption .floor-en {
+            font-family: var(--font-floor-serif);
+            font-size: clamp(0.82rem, 1.38vw, 1.28rem);
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 0.06em;
+            line-height: 1.32;
+            color: #C9C4BA;
+            text-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.55),
+                0 2px 8px rgba(0, 0, 0, 0.36);
+        }
+
+        .floor-collab-caption .floor-vi {
+            font-family: var(--font-floor-serif);
+            font-size: clamp(0.76rem, 1.26vw, 1.16rem);
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            line-height: 1.35;
+            margin-top: 2px;
+            color: #AFAAA2;
+            text-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.55),
+                0 2px 8px rgba(0, 0, 0, 0.36);
+        }
+
+        /* ===== LUỒNG VUỐT NGANG TRÊN DESKTOP ===== */
+        .gallery-track {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            width: 400vw;
+            height: 100vh;
+            transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+            cursor: grab;
+            touch-action: pan-y;
+        }
+
+        .gallery-track.is-dragging {
+            transition: none !important;
+            cursor: grabbing;
+        }
+
+        .screen-slide {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            flex-shrink: 0;
+        }
+
+        .wall-stage {
+            position: relative;
+            width: min(100vw, 177.78vh);
+            height: min(100vh, 56.25vw);
+            overflow: hidden;
+            background: transparent;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           TRANG 01: 3 KHUNG TRANH DỰNG MỚI TRÊN TƯỜNG TRỐNG
+           ========================================================= */
+        .slot-box {
+            position: absolute;
+            top: 19.6%;
+            height: 55.6%;
+            background: #f4f3ef;
+            color: var(--ink-main);
+            border: clamp(3px, 0.38vw, 5px) solid var(--border-frame);
+            box-shadow:
+                0 16px 32px rgba(0, 0, 0, 0.55),
+                inset 0 0 18px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 70px;
         }
 
-        .section-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 24px;
-            padding: 38px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-            transition: border-color 0.4s ease;
-        }
-
-        .section-box:hover {
-            border-color: rgba(243, 198, 73, 0.35);
-        }
-
-        .section-header {
-            display: flex;
+        .slot-left {
+            left: 17.8%;
+            width: 18.4%;
+            padding: 7px 7px 6px;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 28px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 16px;
         }
 
-        .section-title {
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .slot-center {
+            left: 40.8%;
+            width: 18.4%;
+            padding: 7px 7px 6px;
+            justify-content: space-between;
         }
 
-        .section-title::before {
-            content: '';
-            display: inline-block;
-            width: 8px; height: 8px;
-            background: var(--accent-gold);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-gold);
+        .slot-right {
+            left: 63.8%;
+            width: 18.4%;
+            padding: 7px 7px 6px;
+            justify-content: space-between;
         }
 
-        /* ===== WORK GRID ===== */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .vertical-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 18px;
-        }
-
-        .project-card {
-            background: rgba(12, 12, 18, 0.7);
-            border-radius: 16px;
+        .infinite-marquee-viewport {
+            flex: 1;
+            min-height: 0;
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
+            cursor: pointer;
+            mask-image: none;
+            -webkit-mask-image: none;
         }
 
-        .project-card:hover {
-            transform: translateY(-8px) scale(1.01);
-            border-color: var(--border-glow);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 25px rgba(243, 198, 73, 0.2);
+        .infinite-marquee-track {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            will-change: transform;
         }
 
-        .thumb-box {
+        .pure-thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+        }
+
+        .pure-thumb-item {
             width: 100%;
             aspect-ratio: 16 / 9;
             overflow: hidden;
-            position: relative;
+            background: #141519;
+            border-radius: 1px;
         }
 
-        .project-card.portrait .thumb-box {
-            aspect-ratio: 9 / 16;
-        }
-
-        .project-thumb {
-            width: 100%; height: 100%;
+        .pure-thumb-item img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            filter: brightness(0.9);
+            display: block;
+            pointer-events: none;
+            transition: transform 0.3s ease;
         }
 
-        .project-card:hover .project-thumb {
-            transform: scale(1.08);
-            filter: brightness(1.05);
+        .pure-thumb-item:hover img {
+            transform: scale(1.07);
         }
 
-        .thumb-box::after {
-            content: '▶';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0.7);
-            width: 48px; height: 48px;
-            background: rgba(243, 198, 73, 0.9);
-            color: #000;
-            border-radius: 50%;
+        .portrait-full-wrap {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            background: #1c1e24;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
-            padding-left: 3px;
-            opacity: 0;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 20px rgba(243, 198, 73, 0.8);
+            border-radius: 1px;
         }
 
-        .project-card:hover .thumb-box::after {
-            opacity: 1;
-            transform: translate(-50%, -50%) scale(1);
-        }
-
-        .project-info { padding: 18px 20px; }
-        .project-info h3 { 
-            font-size: 0.95rem; 
-            font-weight: 800; 
-            color: #ffffff; 
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-        .project-info p { 
-            font-size: 0.75rem; 
-            color: var(--text-muted); 
-            font-weight: 500;
-        }
-
-        /* ===== ABOUT SECTION ===== */
-        .about-wrapper {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 45px;
-            align-items: flex-start;
-        }
-
-        .about-img {
+        .portrait-full-wrap img {
             width: 100%;
-            height: 460px;
-            border-radius: 18px;
+            height: 100%;
             object-fit: cover;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            object-position: center 15%;
+            display: block;
+            pointer-events: none;
         }
 
-        .about-text h2 {
-            font-family: var(--font-display);
-            font-size: 2.8rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--accent-gold);
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #ffffff 0%, var(--accent-gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .profile-footer-clean {
+            text-align: center;
+            padding-top: 6px;
+            background: transparent;
+            flex-shrink: 0;
         }
 
-        .bio-quote {
-            border-left: 3px solid var(--accent-gold);
-            padding-left: 18px;
-            margin-bottom: 24px;
-            background: rgba(243, 198, 73, 0.04);
-            padding-top: 14px;
-            padding-bottom: 14px;
-            border-radius: 0 12px 12px 0;
+        .profile-footer-clean h1 {
+            font-size: clamp(0.68rem, 0.92vw, 0.86rem);
+            font-weight: 800;
+            letter-spacing: 0.35px;
+            line-height: 1.2;
+            color: var(--ink-main);
         }
 
-        .quote-en {
-            font-size: 1.05rem;
+        .profile-footer-clean .role-label {
+            font-size: clamp(0.44rem, 0.56vw, 0.54rem);
             font-weight: 600;
-            font-style: italic;
-            color: #ffffff;
-            line-height: 1.5;
-            margin-bottom: 6px;
+            letter-spacing: 0.7px;
+            line-height: 1.25;
+            color: var(--ink-muted);
+            margin-top: 2px;
+            text-transform: uppercase;
         }
 
-        .quote-vi {
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--accent-gold);
-            line-height: 1.5;
-        }
-
-        .bio-desc {
-            font-size: 0.9rem;
-            color: rgba(240, 240, 245, 0.88);
-            line-height: 1.8;
-            margin-bottom: 16px;
-            font-weight: 400;
-        }
-
-        .contact-buttons {
+        .profile-contact-row {
             display: flex;
-            gap: 12px;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 5px;
             flex-wrap: wrap;
-            margin-top: 30px;
         }
 
-        .btn-contact {
-            color: var(--accent-gold);
+        .profile-contact-row a {
             text-decoration: none;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 12px 22px;
-            background: rgba(243, 198, 73, 0.08);
-            border: 1px solid rgba(243, 198, 73, 0.3);
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            display: inline-flex;
+            font-size: 0.45rem;
+            font-weight: 600;
+            color: var(--ink-main);
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(20, 21, 24, 0.35);
+            padding: 2px 5px;
+            border-radius: 999px;
+            line-height: 1.2;
+            transition: all 0.2s ease;
+        }
+
+        .profile-contact-row a:hover {
+            background: var(--ink-main);
+            color: #ffffff;
+            border-color: var(--ink-main);
+        }
+
+        .pure-vertical-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .pure-v-tile {
+            width: 100%;
+            aspect-ratio: 9 / 15;
+            overflow: hidden;
+            background: #141519;
+            border-radius: 1px;
+        }
+
+        .pure-v-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.35s ease;
+        }
+
+        .pure-v-tile:hover img {
+            transform: scale(1.06);
+        }
+
+        .slot-caption-bar {
+            text-align: center;
+            background: transparent;
+            border-top: 1px solid rgba(20, 21, 24, 0.14);
+            padding-top: 4px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .slot-caption-bar h2 {
+            font-size: clamp(0.52rem, 0.68vw, 0.66rem);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+            color: var(--ink-main);
+            text-transform: uppercase;
+        }
+
+        .slot-caption-bar p {
+            font-size: clamp(0.43rem, 0.54vw, 0.52rem);
+            font-weight: 600;
+            letter-spacing: 0.9px;
+            line-height: 1.25;
+            color: var(--ink-muted);
+            margin-top: 1px;
+        }
+
+        /* =========================================================
+           TRANG 02, 03, 04: KHUNG LỚN NẰM GIỮA TƯỜNG, VIỀN MẢNH
+           ========================================================= */
+        .wall-expanded-frame {
+            position: absolute;
+            top: 14.2%;
+            left: 50%;
+            width: 67.2%;
+            height: 60.8%;
+            transform: translateX(-50%);
+            background: #f5f4f0;
+            color: var(--ink-main);
+            border: clamp(2px, 0.26vw, 4px) solid var(--border-frame);
+            box-shadow:
+                0 16px 34px rgba(0, 0, 0, 0.56),
+                inset 0 0 18px rgba(0, 0, 0, 0.04);
+            padding: 9px 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .expanded-header {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            border-bottom: 1.5px solid var(--ink-main);
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
             gap: 8px;
         }
 
-        .btn-contact:hover {
-            background: var(--accent-gold);
-            color: #06060a;
-            box-shadow: 0 0 20px rgba(243, 198, 73, 0.6);
-            transform: translateY(-2px);
+        .expanded-header h2 {
+            font-size: clamp(0.84rem, 1.14vw, 1.04rem);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
 
-        /* ===== POPUP MODAL ===== */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.93);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(16px);
-            padding: 20px;
+        .expanded-header span {
+            font-size: clamp(0.56rem, 0.7vw, 0.66rem);
+            font-weight: 600;
+            color: var(--ink-muted);
         }
 
-        .modal-box {
-            background: #0b0b12;
-            width: 100%;
-            max-width: 880px;
-            border-radius: 18px;
+        /* =========================================================
+           TRANG 02: COMMERCIAL & FILM (16:9) — CÓ KHUNG THU NHỎ XEM TOÀN BỘ
+           ========================================================= */
+        .film-workspace {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
             overflow: hidden;
-            border: 1px solid var(--border-glow);
-            position: relative;
-            box-shadow: 0 0 50px rgba(243, 198, 73, 0.3);
+            transition: grid-template-columns 0.35s ease;
         }
 
-        .modal-box.portrait-modal { max-width: 420px; }
+        .film-workspace.is-focused {
+            grid-template-columns: 1.34fr 0.66fr;
+        }
 
-        .close-btn {
-            position: absolute;
-            top: 15px; right: 18px;
-            color: #fff;
-            font-size: 1.2rem;
-            cursor: pointer;
-            z-index: 10;
-            width: 36px; height: 36px;
-            background: rgba(0,0,0,0.6);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
+        .film-focus-stage {
+            display: none;
+            background: #121317;
+            color: #ffffff;
+            padding: 8px 10px;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+        }
+
+        .film-workspace.is-focused .film-focus-stage {
+            display: flex;
+        }
+
+        .focus-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-open-yt-tab {
+            text-decoration: none;
+            background: rgba(247, 211, 136, 0.16);
+            border: 1px solid rgba(247, 211, 136, 0.55);
+            color: var(--accent-warm);
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.56rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .btn-open-yt-tab:hover {
+            background: var(--accent-warm);
+            color: #111215;
+        }
+
+        .focus-player-frame-16x9 {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background: #000000;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .focus-player-frame-16x9 iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 100%;
+            border: none;
+        }
+
+        .film-items-pane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .ws-static-grid {
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior-x: none;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+            padding-right: 3px;
+            align-content: start;
+        }
+
+        .film-workspace.is-focused .ws-static-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+        }
+
+        .ws-project-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ws-project-card:hover,
+        .ws-project-card.active-video {
+            transform: translateY(-2px);
+            border-color: var(--ink-main);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .ws-project-card.active-video {
+            outline: 2px solid var(--ink-main);
+        }
+
+        .ws-card-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #141519;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .ws-card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.35s ease;
+        }
+
+        .ws-project-card:hover .ws-card-thumb img {
+            transform: scale(1.05);
+        }
+
+        .ws-card-info {
+            padding: 6px 7px 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .ws-card-info h3 {
+            font-size: clamp(0.58rem, 0.72vw, 0.7rem);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--ink-main);
+            word-break: break-word;
+            white-space: normal;
+        }
+
+        .ws-card-info p {
+            font-size: clamp(0.5rem, 0.6vw, 0.58rem);
+            font-weight: 500;
+            line-height: 1.2;
+            color: var(--ink-muted);
+            white-space: normal;
+        }
+
+        /* =========================================================
+           TRANG 03: SOCIAL VIDEO / SOCIAL CONTENT (9:16)
+           - GIỮ KÍCH THƯỚC NỘI DUNG NHỎ GỌN NHƯ CŨ (7 CỘT), VẪN NHẤN VÀO XEM & THU NHỎ
+           ========================================================= */
+        .social-workspace {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            overflow: hidden;
+            transition: grid-template-columns 0.35s ease;
+        }
+
+        .social-workspace.is-focused {
+            grid-template-columns: 1.25fr 0.75fr;
+        }
+
+        .social-focus-stage {
+            display: none;
+            background: #121317;
+            color: #ffffff;
+            padding: 8px 10px;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.25);
+        }
+
+        .social-workspace.is-focused .social-focus-stage {
+            display: flex;
+        }
+
+        .focus-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-shrink: 0;
+        }
+
+        .focus-title-group h3 {
+            font-size: clamp(0.72rem, 0.92vw, 0.88rem);
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .focus-title-group span {
+            font-size: 0.56rem;
+            color: var(--accent-warm);
+            display: block;
+        }
+
+        .btn-collapse-focus {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.56rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .btn-collapse-focus:hover {
+            background: var(--accent-warm);
+            color: #111215;
+            border-color: var(--accent-warm);
+        }
+
+        .focus-player-frame {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .focus-player-frame iframe {
+            height: 100%;
+            aspect-ratio: 9 / 16;
+            max-width: 100%;
+            border: none;
+        }
+
+        .social-folders-pane {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .social-items-grid {
+            flex: 1;
+            overflow-y: auto;
+            overscroll-behavior-x: none;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 7px;
+            padding-right: 3px;
+            align-content: start;
+        }
+
+        .social-workspace.is-focused .social-items-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+
+        .social-video-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+        }
+
+        .social-video-card:hover,
+        .social-video-card.active-video {
+            border-color: var(--ink-main);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .social-video-card.active-video {
+            outline: 2px solid var(--ink-main);
+        }
+
+        .social-video-card img {
+            width: 100%;
+            aspect-ratio: 9 / 14;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            pointer-events: none;
+        }
+
+        .social-card-caption {
+            padding: 4px 5px;
+        }
+
+        .social-card-caption h4 {
+            font-size: clamp(0.5rem, 0.62vw, 0.6rem);
+            font-weight: 700;
+            color: var(--ink-main);
+            line-height: 1.25;
+        }
+
+        .social-card-caption p {
+            font-size: 0.46rem;
+            color: var(--ink-muted);
+            margin-top: 1px;
+        }
+
+        /* =========================================================
+           TRANG 04: BTS — CHẠY NHANH HƠN, TỰ LƯỚT LÊN/XUỐNG & KHÔNG CẮT ĐẦU/CHÂN
+           ========================================================= */
+        .bts-marquee-viewport {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+            cursor: ns-resize;
+            mask-image: none;
+            -webkit-mask-image: none;
+        }
+
+        .bts-marquee-track {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            will-change: transform;
+        }
+
+        .bts-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-content: start;
+        }
+
+        .bts-photo-card {
+            background: #181a20;
+            border: 1px solid rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bts-photo-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--ink-main);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .bts-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            pointer-events: none;
+            transition: transform 0.35s ease;
+        }
+
+        .bts-photo-card:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ===== POPUP MODAL XEM VIDEO & ẢNH BTS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 11, 14, 0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-box {
+            background: #111215;
+            width: 100%;
+            max-width: 900px;
+            border: 2px solid var(--accent-warm);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 40px rgba(247, 211, 136, 0.35);
+        }
+
+        .modal-box.portrait-modal {
+            max-width: 390px;
+        }
+
+        .modal-box.photo-modal {
+            max-width: 820px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .modal-box.photo-modal img {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.82);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-weight: 700;
+            font-size: 0.9rem;
         }
 
         .close-btn:hover {
-            background: var(--accent-gold);
-            color: #000;
+            background: var(--accent-warm);
+            color: #111215;
         }
 
         .video-container {
             position: relative;
             padding-top: 56.25%;
-            background: #000;
+            background: #000000;
         }
 
-        .modal-box.portrait-modal .video-container { padding-top: 177.78%; }
+        .modal-box.portrait-modal .video-container {
+            padding-top: 177.78%;
+        }
 
         .video-container iframe {
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             border: none;
         }
 
-        @media (max-width: 1024px) {
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
-            .vertical-grid { grid-template-columns: repeat(3, 1fr); }
-            .about-wrapper { grid-template-columns: 1fr; }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(18, 19, 22, 0.3);
+            border-radius: 4px;
         }
 
-        @media (max-width: 600px) {
-            .navbar { padding: 15px 20px; }
-            .nav-links { display: none; }
-            .projects-grid, .vertical-grid { grid-template-columns: 1fr; }
+        /* =========================================================
+           ĐIỆN THOẠI (<= 960PX): VUỐT LÊN/XUỐNG, VỪA KHUNG KHÔNG BỊ CẮT
+           ========================================================= */
+        @media (max-width: 960px) {
+            html, body {
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: hidden;
+                overflow-y: auto;
+                height: auto;
+                overscroll-behavior-y: contain;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .top-bar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: auto;
+                min-height: 54px;
+                padding: 8px 10px;
+                gap: 6px;
+                flex-wrap: wrap;
+                background: rgba(12, 13, 16, 0.94);
+                backdrop-filter: blur(8px);
+            }
+
+            .brand-mark {
+                font-size: 0.78rem;
+                letter-spacing: 1.2px;
+            }
+
+            .nav-tabs {
+                gap: 4px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-pill {
+                flex: 1 1 0;
+                min-width: 0;
+                text-align: center;
+                padding: 6px 4px;
+                font-size: 0.62rem;
+                min-height: 32px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .fixed-gallery-room img {
+                width: 100vw;
+                height: 100vh;
+                object-fit: cover;
+            }
+
+            .fixed-floor-layer {
+                display: none;
+            }
+
+            .gallery-track {
+                flex-direction: column;
+                width: 100%;
+                max-width: 100vw;
+                height: auto;
+                transform: none !important;
+                cursor: default;
+                touch-action: pan-y;
+            }
+
+            .screen-slide {
+                width: 100%;
+                max-width: 100vw;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+            }
+
+            .wall-stage {
+                width: 100%;
+                max-width: 100vw;
+                height: auto;
+                overflow: visible;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                padding: 88px 10px 20px;
+            }
+
+            .screen-slide:not(:first-child) .wall-stage {
+                padding-top: 10px;
+            }
+
+            .slot-box,
+            .wall-expanded-frame {
+                position: static;
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                transform: none;
+                background: rgba(246, 245, 242, 0.95);
+                border-radius: 10px;
+                overflow: visible;
+            }
+
+            .slot-center {
+                order: -2;
+                padding: 10px;
+            }
+
+            .mobile-floor-caption {
+                display: block !important;
+                text-align: center;
+                order: -1;
+                padding: 4px 6px;
+            }
+
+            .mobile-floor-caption .floor-en {
+                font-family: var(--font-floor-serif);
+                font-size: 1rem;
+                font-style: italic;
+                color: #C9C4BA;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+            }
+
+            .mobile-floor-caption .floor-vi {
+                font-family: var(--font-floor-serif);
+                font-size: 0.92rem;
+                color: #AFAAA2;
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+            }
+
+            .portrait-full-wrap {
+                aspect-ratio: 4 / 5;
+                max-height: 340px;
+                border-radius: 6px;
+            }
+
+            .profile-footer-clean {
+                padding-top: 8px;
+                background: transparent;
+            }
+
+            .profile-footer-clean h1 {
+                font-size: 1.05rem;
+            }
+
+            .profile-footer-clean .role-label {
+                font-size: 0.68rem;
+                letter-spacing: 1px;
+                margin-top: 2px;
+            }
+
+            .profile-contact-row {
+                gap: 6px;
+                margin-top: 8px;
+            }
+
+            .profile-contact-row a {
+                font-size: 0.72rem;
+                padding: 6px 10px;
+                min-height: 32px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .slot-left,
+            .slot-right {
+                padding: 10px;
+            }
+
+            .infinite-marquee-viewport,
+            .bts-marquee-viewport {
+                max-height: 320px;
+                overflow-y: auto;
+                mask-image: none;
+                -webkit-mask-image: none;
+            }
+
+            .pure-thumb-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 7px;
+            }
+
+            .pure-vertical-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 7px;
+            }
+
+            .slot-caption-bar {
+                padding-top: 6px;
+                margin-top: 6px;
+                background: transparent;
+            }
+
+            .slot-caption-bar h2 {
+                font-size: 0.8rem;
+            }
+
+            .slot-caption-bar p {
+                font-size: 0.62rem;
+                margin-top: 2px;
+            }
+
+            .wall-expanded-frame {
+                padding: 10px;
+                border: 3px solid var(--border-frame);
+                background: #f5f4f0;
+            }
+
+            .expanded-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+                padding-bottom: 6px;
+                margin-bottom: 8px;
+            }
+
+            .expanded-header h2 {
+                font-size: 0.88rem;
+            }
+
+            .expanded-header span {
+                font-size: 0.68rem;
+            }
+
+            .ws-static-grid,
+            .social-items-grid {
+                max-height: none;
+                overflow-y: visible;
+                padding-right: 0;
+            }
+
+            .film-workspace,
+            .film-workspace.is-focused,
+            .social-workspace,
+            .social-workspace.is-focused {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .film-focus-stage,
+            .social-focus-stage {
+                padding: 8px;
+                border-radius: 6px;
+            }
+
+            .focus-topbar {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .focus-title-group h3 {
+                font-size: 0.84rem;
+            }
+
+            .focus-title-group span {
+                font-size: 0.66rem;
+            }
+
+            .btn-open-yt-tab,
+            .btn-collapse-focus {
+                font-size: 0.68rem;
+                padding: 5px 10px;
+                min-height: 30px;
+            }
+
+            .focus-player-frame-16x9 {
+                aspect-ratio: 16 / 9;
+                height: auto;
+            }
+
+            .focus-player-frame-16x9 iframe {
+                width: 100%;
+                height: 100%;
+                aspect-ratio: 16 / 9;
+            }
+
+            .focus-player-frame {
+                height: 360px;
+            }
+
+            .ws-static-grid,
+            .film-workspace.is-focused .ws-static-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .ws-card-info {
+                padding: 6px 7px 7px;
+                gap: 2px;
+            }
+
+            .ws-card-info h3 {
+                font-size: 0.7rem;
+                line-height: 1.25;
+            }
+
+            .ws-card-info p {
+                font-size: 0.6rem;
+                line-height: 1.2;
+            }
+
+            .social-items-grid,
+            .social-workspace.is-focused .social-items-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .social-card-caption {
+                padding: 5px 6px;
+            }
+
+            .social-card-caption h4 {
+                font-size: 0.7rem;
+                line-height: 1.25;
+            }
+
+            .social-card-caption p {
+                font-size: 0.6rem;
+            }
+
+            .bts-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .bts-photo-card {
+                aspect-ratio: 4 / 3;
+                border-radius: 4px;
+            }
         }
     </style>
 </head>
-<body class="intro-active">
+<body>
 
-    <!-- BACKGROUND BẦU TRỜI HOÀNG HÔN -->
-    <img src="bautroi.jpg" alt="Background Bầu Trời" class="global-bg">
-    <div class="global-overlay"></div>
-
-    <!-- MÀN HÌNH INTRO BAN ĐẦU -->
-    <div class="intro-screen" id="introScreen">
-        <div class="intro-content">
-            <div class="intro-tag">FILMMAKER • EDITOR</div>
-            <h1 class="intro-title">ĐINH NGỌC NHÃ</h1>
-            <div class="intro-sub">FILMMAKER • EDITOR</div>
-        </div>
-
-        <!-- CLIENTS TRÔI TRONG INTRO -->
-        <div class="clients-marquee-container" style="max-width: 900px;">
-            <div class="clients-marquee-track">
-                <span class="brand-text brand-sony">SONY</span>
-                <span class="brand-text brand-samsung">SAMSUNG</span>
-                <span class="brand-text brand-lv">LOUIS VUITTON</span>
-                <span class="brand-text brand-lacoste">LACOSTE</span>
-                <span class="brand-text brand-th">TOMMY HILFIGER</span>
-                <span class="brand-text brand-ck">CALVIN KLEIN</span>
-                <span class="brand-text brand-comfort">COMFORT</span>
-
-                <span class="brand-text brand-sony">SONY</span>
-                <span class="brand-text brand-samsung">SAMSUNG</span>
-                <span class="brand-text brand-lv">LOUIS VUITTON</span>
-                <span class="brand-text brand-lacoste">LACOSTE</span>
-                <span class="brand-text brand-th">TOMMY HILFIGER</span>
-                <span class="brand-text brand-ck">CALVIN KLEIN</span>
-                <span class="brand-text brand-comfort">COMFORT</span>
-            </div>
-        </div>
-
-        <button class="enter-btn" onclick="enterPortfolio()">ENTER PORTFOLIO ➔</button>
+    <!-- NỀN TƯỜNG CỐ ĐỊNH (ĐỨNG YÊN KHI VUỐT TRANH) -->
+    <div class="fixed-gallery-room">
+        <img src="wall.png" alt="Gallery Wall Background" onerror="this.style.display='none'">
     </div>
 
-    <!-- NAVBAR TOP -->
-    <nav class="navbar">
-        <a href="#" class="nav-logo">ĐN</a>
-        <ul class="nav-links">
-            <li><a href="#work">WORK</a></li>
-            <li><a href="#clients">CLIENTS</a></li>
-            <li><a href="#about">ABOUT</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-        </ul>
-    </nav>
-
-    <!-- HERO HEADER -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>ĐINH NGỌC NHÃ</h1>
-            <div style="font-size: 0.85rem; letter-spacing: 5px; color: var(--accent-gold); font-weight: 700;">FILMMAKER • EDITOR</div>
+    <!-- DÒNG CHỮ DƯỚI SÀN CỐ ĐỊNH GIỮ YÊN CHO CẢ 4 FRAME -->
+    <div class="fixed-floor-layer">
+        <div class="fixed-floor-stage">
+            <div class="floor-collab-caption">
+                <div class="floor-en">Always happy to collaborate</div>
+                <div class="floor-vi">Rất vui khi được hợp tác cùng bạn</div>
+            </div>
         </div>
-    </section>
-
-    <!-- MAIN CONTAINER -->
-    <div class="container">
-        
-        <!-- 1. FEATURED WORK (16:9) -->
-        <section id="work" class="section-box">
-            <div class="section-header">
-                <div class="section-title">FEATURED WORK (16:9)</div>
-            </div>
-
-            <div class="projects-grid">
-                
-                <div class="project-card" onclick="openVideo('t-B2OCuFgpQ')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/t-B2OCuFgpQ/maxresdefault.jpg" alt="EVENT LOUIS VUITTON" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>EVENT LOUIS VUITTON</h3>
-                        <p>Louis Vuitton Event • Editor</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('h8JRhGNJ6aQ')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/h8JRhGNJ6aQ/maxresdefault.jpg" alt="WREN EVANS" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>WREN EVANS</h3>
-                        <p>Vừa Tìm Thấy Đánh Mất • BTS</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('9Liv5ialt_A')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/9Liv5ialt_A/maxresdefault.jpg" alt="VIETNCHARM" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>VIETNCHARM</h3>
-                        <p>Brand Film • Commercial</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('rrGppt_6BKg')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/rrGppt_6BKg/maxresdefault.jpg" alt="BTS WAR & PEACE" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>BTS WAR & PEACE</h3>
-                        <p>Behind The Scenes</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('toJWgrs0JIU')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/toJWgrs0JIU/maxresdefault.jpg" alt="CÒN MÙNG LÀ CÒN TẾT" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>CÒN MÙNG LÀ CÒN TẾT</h3>
-                        <p>Music Video • Tết Campaign</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('Tr2gxTC8XHc')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/Tr2gxTC8XHc/maxresdefault.jpg" alt="COMFORT" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>COMFORT</h3>
-                        <p>Commercial TVC</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('MW-zRgWTITE')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/MW-zRgWTITE/maxresdefault.jpg" alt="CON TRAI YÊU CON GÁI" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>CON TRAI YÊU CON GÁI</h3>
-                        <p>MV Making • BTS</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('TmnS7j2jZ1E')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/TmnS7j2jZ1E/maxresdefault.jpg" alt="EM" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>"EM" (Visualizer)</h3>
-                        <p>Music Visualizer</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('Oo56birWVlg')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/Oo56birWVlg/maxresdefault.jpg" alt="SONY FX5" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>SONY FX5</h3>
-                        <p>Cinematic Film • Camera Review</p>
-                    </div>
-                </div>
-
-                <div class="project-card" onclick="openVideo('QPxFVe5BQ5A')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/QPxFVe5BQ5A/maxresdefault.jpg" alt="WEDDING T&J" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>WEDDING T&J</h3>
-                        <p>Wedding Film</p>
-                    </div>
-                </div>
-
-                <!-- VIDEO THE BERKLEY -->
-                <div class="project-card" onclick="openVideo('85qP1-dFp30')">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/85qP1-dFp30/maxresdefault.jpg" alt="THE BERKLEY" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>THE BERKLEY</h3>
-                        <p>Hành trình trở thành phiên bản của chính mình • SonKim Land</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 2. CLIENTS -->
-        <section id="clients" class="section-box">
-            <div class="section-header">
-                <div class="section-title">CLIENTS I'VE WORKED WITH</div>
-            </div>
-            
-            <div class="clients-marquee-container">
-                <div class="clients-marquee-track">
-                    <span class="brand-text brand-sony">SONY</span>
-                    <span class="brand-text brand-samsung">SAMSUNG</span>
-                    <span class="brand-text brand-lv">LOUIS VUITTON</span>
-                    <span class="brand-text brand-lacoste">LACOSTE</span>
-                    <span class="brand-text brand-th">TOMMY HILFIGER</span>
-                    <span class="brand-text brand-ck">CALVIN KLEIN</span>
-                    <span class="brand-text brand-comfort">COMFORT</span>
-
-                    <span class="brand-text brand-sony">SONY</span>
-                    <span class="brand-text brand-samsung">SAMSUNG</span>
-                    <span class="brand-text brand-lv">LOUIS VUITTON</span>
-                    <span class="brand-text brand-lacoste">LACOSTE</span>
-                    <span class="brand-text brand-th">TOMMY HILFIGER</span>
-                    <span class="brand-text brand-ck">CALVIN KLEIN</span>
-                    <span class="brand-text brand-comfort">COMFORT</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. VERTICAL / SHORTS (9:16) -->
-        <section id="vertical" class="section-box">
-            <div class="section-header">
-                <div class="section-title">VERTICAL / SHORTS (9:16)</div>
-            </div>
-            <div class="vertical-grid">
-
-                <div class="project-card portrait" onclick="openVideo('wYvaw8h3z3w', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/wYvaw8h3z3w/hqdefault.jpg" alt="TOMMY HILFIGER" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>TOMMY HILFIGER</h3>
-                        <p>Shorts • Fashion</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('WCUjU3eXFT0', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/WCUjU3eXFT0/hqdefault.jpg" alt="CALVIN KLEIN" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>CALVIN KLEIN</h3>
-                        <p>Shorts • Fashion</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('Rr2HUJHs5Rc', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/Rr2HUJHs5Rc/hqdefault.jpg" alt="LACOSTE" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>LACOSTE</h3>
-                        <p>Shorts • Fashion</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('aC7NoSrgAMc', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/aC7NoSrgAMc/hqdefault.jpg" alt="GUCCI" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>GUCCI</h3>
-                        <p>Shorts • Fashion</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('CdAd5CifpLM', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/CdAd5CifpLM/hqdefault.jpg" alt="COMFORT" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>COMFORT HUNG HUYNH</h3>
-                        <p>Shorts • Reels</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('OAY3not9VB4', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/OAY3not9VB4/hqdefault.jpg" alt="LV HIEUTHUHAI" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>LV HIEUTHUHAI</h3>
-                        <p>Shorts • Reels</p>
-                    </div>
-                </div>
-
-                <div class="project-card portrait" onclick="openVideo('ZIW4THr1hMg', true)">
-                    <div class="thumb-box">
-                        <img src="https://img.youtube.com/vi/ZIW4THr1hMg/hqdefault.jpg" alt="T&J" class="project-thumb">
-                    </div>
-                    <div class="project-info">
-                        <h3>T&J</h3>
-                        <p>Shorts • Reels</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 4. ABOUT ME & CONTACT -->
-        <section id="about" class="section-box">
-            <div class="section-header">
-                <div class="section-title">ABOUT ME</div>
-            </div>
-            <div class="about-wrapper">
-                <img src="TPV08430 2.jpg" alt="Đinh Ngọc Nhã" class="about-img">
-                <div class="about-text" id="contact">
-                    <h2>ĐINH NGỌC NHÃ</h2>
-                    
-                    <div class="bio-quote">
-                        <div class="quote-en">"Crafting cinematic stories through frame, light, and motion."</div>
-                        <div class="quote-vi">Kể những câu chuyện điện ảnh qua từng khung hình, ánh sáng và chuyển động.</div>
-                    </div>
-
-                    <p class="bio-desc">
-                        Mình là một Filmmaker & Video Editor đang làm việc tại TP. Hồ Chí Minh, tập trung vào việc biến những ý tưởng thành những thước phim có cảm xúc và dấu ấn riêng.
-                    </p>
-                    <p class="bio-desc">
-                        Mình thực hiện các dự án Commercial, Brand Film, Event Recap, Music Video và Short-form Content, luôn ưu tiên cách kể chuyện, hình ảnh chỉn chu và nhịp dựng cuốn hút.
-                    </p>
-
-                    <!-- CONTACT BUTTONS -->
-                    <div class="contact-buttons">
-                        <a href="https://www.facebook.com/poro.uyon" target="_blank" rel="noopener noreferrer" class="btn-contact">
-                            <span>Facebook</span> ➔
-                        </a>
-                        <a href="https://www.instagram.com/nhadinhngoc" target="_blank" rel="noopener noreferrer" class="btn-contact">
-                            <span>Instagram</span> ➔
-                        </a>
-                        <a href="tel:0356650441" class="btn-contact">
-                            <span>Phone / Zalo: 0356650441</span> ➔
-                        </a>
-                        <a href="mailto:ngocnha11234@gmail.com" class="btn-contact">
-                            <span>Email Me</span> ➔
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
     </div>
 
-    <!-- POPUP MODAL -->
+    <!-- THANH HEADER -->
+    <header class="top-bar">
+        <div class="brand-mark">ĐINH NGỌC NHÃ</div>
+        <nav class="nav-tabs">
+            <button class="nav-pill active" onclick="goToSlide(0)">01. TỔNG QUAN</button>
+            <button class="nav-pill" onclick="goToSlide(1)">02. COMMERCIAL &amp; FILM</button>
+            <button class="nav-pill" onclick="goToSlide(2)">03. SOCIAL VIDEO</button>
+            <button class="nav-pill" onclick="goToSlide(3)">04. BTS</button>
+        </nav>
+    </header>
+
+    <!-- LUỒNG CHUYỂN TRANG -->
+    <main class="gallery-track" id="gallerySlider">
+
+        <!-- =========================================================
+             TRANG 01: 3 KHUNG TRANH DỰNG MỚI TRÊN TƯỜNG TRỐNG
+             ========================================================= -->
+        <section class="screen-slide is-active" id="section-0" data-slide="0">
+            <div class="wall-stage">
+
+                <!-- KHUNG TRÁI: COMMERCIAL & FILM (16:9) -->
+                <article class="slot-box slot-left">
+                    <div class="infinite-marquee-viewport" data-marquee="1" data-speed="0.55" data-gap="5">
+                        <div class="infinite-marquee-track">
+                            <div class="pure-thumb-grid">
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('JPVPFWM71Mo'))">
+                                    <img src="https://img.youtube.com/vi/JPVPFWM71Mo/maxresdefault.jpg" alt="Kiến Hoàng x Porsche">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('XT2sTFJYLv8'))">
+                                    <img src="https://img.youtube.com/vi/XT2sTFJYLv8/maxresdefault.jpg" alt="Shot on Oppo Find X10 Pro Max">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('7NKgjesv-P0'))">
+                                    <img src="https://img.youtube.com/vi/7NKgjesv-P0/maxresdefault.jpg" alt="Sony Kando Trip 2026">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('dVIbGRso1yg'))">
+                                    <img src="https://img.youtube.com/vi/dVIbGRso1yg/maxresdefault.jpg" alt="LG French Door Fit & Max">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('t-B2OCuFgpQ'))">
+                                    <img src="https://img.youtube.com/vi/t-B2OCuFgpQ/maxresdefault.jpg" alt="Event Louis Vuitton">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('h8JRhGNJ6aQ'))">
+                                    <img src="https://img.youtube.com/vi/h8JRhGNJ6aQ/maxresdefault.jpg" alt="Wren Evans">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('9Liv5ialt_A'))">
+                                    <img src="https://img.youtube.com/vi/9Liv5ialt_A/maxresdefault.jpg" alt="Vietncharm">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('rrGppt_6BKg'))">
+                                    <img src="https://img.youtube.com/vi/rrGppt_6BKg/maxresdefault.jpg" alt="BTS War & Peace">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('toJWgrs0JIU'))">
+                                    <img src="https://img.youtube.com/vi/toJWgrs0JIU/maxresdefault.jpg" alt="Còn Mùng Là Còn Tết">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('Tr2gxTC8XHc'))">
+                                    <img src="https://img.youtube.com/vi/Tr2gxTC8XHc/maxresdefault.jpg" alt="Comfort">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('MW-zRgWTITE'))">
+                                    <img src="https://img.youtube.com/vi/MW-zRgWTITE/maxresdefault.jpg" alt="Con Trai Yêu Con Gái">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('Oo56birWVlg'))">
+                                    <img src="https://img.youtube.com/vi/Oo56birWVlg/maxresdefault.jpg" alt="Sony FX5">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('QPxFVe5BQ5A'))">
+                                    <img src="https://img.youtube.com/vi/QPxFVe5BQ5A/maxresdefault.jpg" alt="Wedding T&J">
+                                </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('85qP1-dFp30'))">
+                                    <img src="https://img.youtube.com/vi/85qP1-dFp30/maxresdefault.jpg" alt="The Berkley">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slot-caption-bar">
+                        <h2>COMMERCIAL &amp; FILM</h2>
+                        <p>16:9 WIDESCREEN</p>
+                    </div>
+                </article>
+
+                <!-- KHUNG GIỮA: CHÂN DUNG DSC07937.jpg & THÔNG TIN CÁ NHÂN -->
+                <article class="slot-box slot-center">
+                    <div class="portrait-full-wrap">
+                        <img id="mainProfileImg" src="DSC07937.jpg" alt="Đinh Ngọc Nhã" onerror="handleProfileFallback(this)">
+                    </div>
+
+                    <div class="profile-footer-clean">
+                        <h1>ĐINH NGỌC NHÃ</h1>
+                        <div class="role-label">VIDEO EDITOR • FILMMAKER</div>
+                        <div class="profile-contact-row">
+                            <a href="https://www.facebook.com/poro.uyon" target="_blank" rel="noopener">Facebook</a>
+                            <a href="https://www.instagram.com/nhadinhngoc" target="_blank" rel="noopener">Instagram</a>
+                            <a href="tel:0356650441">0356650441</a>
+                            <a href="mailto:ngocnha11234@gmail.com">Email</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- KHUNG PHẢI: SOCIAL VIDEO / SOCIAL CONTENT (9:16) -->
+                <article class="slot-box slot-right">
+                    <div class="infinite-marquee-viewport" data-marquee="1" data-speed="0.4" data-gap="5">
+                        <div class="infinite-marquee-track">
+                            <div class="pure-vertical-grid">
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('wYvaw8h3z3w', true))">
+                                    <img src="https://img.youtube.com/vi/wYvaw8h3z3w/hqdefault.jpg" alt="Tommy Hilfiger">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('WCUjU3eXFT0', true))">
+                                    <img src="https://img.youtube.com/vi/WCUjU3eXFT0/hqdefault.jpg" alt="Calvin Klein">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('Rr2HUJHs5Rc', true))">
+                                    <img src="https://img.youtube.com/vi/Rr2HUJHs5Rc/hqdefault.jpg" alt="Lacoste">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('aC7NoSrgAMc', true))">
+                                    <img src="https://img.youtube.com/vi/aC7NoSrgAMc/hqdefault.jpg" alt="Gucci">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('CdAd5CifpLM', true))">
+                                    <img src="https://img.youtube.com/vi/CdAd5CifpLM/hqdefault.jpg" alt="Comfort Hung Huynh">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('OAY3not9VB4', true))">
+                                    <img src="https://img.youtube.com/vi/OAY3not9VB4/hqdefault.jpg" alt="LV HIEUTHUHAI">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('ZIW4THr1hMg', true))">
+                                    <img src="https://img.youtube.com/vi/ZIW4THr1hMg/hqdefault.jpg" alt="T&J">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('5RdFO3zKp6w', true))">
+                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="Social Short 5RdFO3zKp6w">
+                                </div>
+                                <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('Q6ba0cDEA9Q', true))">
+                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="Social Short Q6ba0cDEA9Q">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slot-caption-bar">
+                        <h2>SOCIAL VIDEO / SOCIAL CONTENT</h2>
+                        <p>9:16 VERTICAL</p>
+                    </div>
+                </article>
+
+                <!-- Dòng chữ dưới sàn bản mobile -->
+                <div class="mobile-floor-caption" style="display:none;">
+                    <div class="floor-en">Always happy to collaborate</div>
+                    <div class="floor-vi">Rất vui khi được hợp tác cùng bạn</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TRANG 02: COMMERCIAL & FILM (16:9)
+             ========================================================= -->
+        <section class="screen-slide" id="section-1" data-slide="1">
+            <div class="wall-stage">
+                <div class="wall-expanded-frame">
+                    <div class="expanded-header">
+                        <h2>COMMERCIAL &amp; FILM (16:9)</h2>
+                        <span>Nhấp vào video để thu nhỏ &amp; xem trong khung • Vẫn thấy toàn bộ danh sách</span>
+                    </div>
+
+                    <div class="film-workspace" id="filmWorkspace">
+                        <div class="film-focus-stage" id="filmFocusStage">
+                            <div class="focus-topbar">
+                                <div class="focus-title-group">
+                                    <h3 id="focusFilmTitle">KIẾN HOÀNG X PORSCHE</h3>
+                                    <span id="focusFilmSubtitle">16:9 Widescreen</span>
+                                </div>
+                                <div class="focus-actions-right">
+                                    <a id="focusFilmYtLink" href="https://www.youtube.com/watch?v=JPVPFWM71Mo" target="_blank" rel="noopener" class="btn-open-yt-tab">Mở YouTube ↗</a>
+                                    <button type="button" class="btn-collapse-focus" onclick="closeFilmFocus()">Thu nhỏ ✕</button>
+                                </div>
+                            </div>
+                            <div class="focus-player-frame-16x9">
+                                <iframe id="filmFocusIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div class="film-items-pane">
+                            <div class="ws-static-grid" id="filmItemsGrid">
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('JPVPFWM71Mo', 'KIẾN HOÀNG X PORSCHE', 'Commercial • Automotive', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/JPVPFWM71Mo/maxresdefault.jpg" alt="Kiến Hoàng x Porsche">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>KIẾN HOÀNG X PORSCHE</h3>
+                                        <p>Commercial • Automotive</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('XT2sTFJYLv8', 'SHOT ON OPPO FIND X10 PRO MAX', 'Cinematic • Mobile Film', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/XT2sTFJYLv8/maxresdefault.jpg" alt="Shot on Oppo Find X10 Pro Max">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>SHOT ON OPPO FIND X10 PRO MAX</h3>
+                                        <p>Cinematic • Mobile Film</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('7NKgjesv-P0', 'SONY KANDO TRIP 2026', 'Chủ nhà Việt Nam • Event Recap', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/7NKgjesv-P0/maxresdefault.jpg" alt="Sony Kando Trip 2026">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>SONY KANDO TRIP 2026</h3>
+                                        <p>Chủ nhà Việt Nam • Event Recap</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('dVIbGRso1yg', 'LG FRENCH DOOR FIT & MAX', 'Vừa Y Không Gian • Commercial TVC', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/dVIbGRso1yg/maxresdefault.jpg" alt="LG French Door Fit & Max">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>LG FRENCH DOOR FIT &amp; MAX</h3>
+                                        <p>Vừa Y Không Gian • Commercial TVC</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('t-B2OCuFgpQ', 'EVENT LOUIS VUITTON', 'Louis Vuitton Event • Editor', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/t-B2OCuFgpQ/maxresdefault.jpg" alt="Event Louis Vuitton">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>EVENT LOUIS VUITTON</h3>
+                                        <p>Louis Vuitton Event • Editor</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('h8JRhGNJ6aQ', 'WREN EVANS — VỪA TÌM THẤY ĐÁNH MẤT', 'Behind The Scenes • Music Video', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/h8JRhGNJ6aQ/maxresdefault.jpg" alt="Wren Evans">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>WREN EVANS — VỪA TÌM THẤY ĐÁNH MẤT</h3>
+                                        <p>Behind The Scenes • Music Video</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('9Liv5ialt_A', 'VIETNCHARM', 'Brand Film • Commercial', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/9Liv5ialt_A/maxresdefault.jpg" alt="Vietncharm">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>VIETNCHARM</h3>
+                                        <p>Brand Film • Commercial</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('rrGppt_6BKg', 'BTS WAR & PEACE', 'Behind The Scenes', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/rrGppt_6BKg/maxresdefault.jpg" alt="BTS War & Peace">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>BTS WAR &amp; PEACE</h3>
+                                        <p>Behind The Scenes</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('toJWgrs0JIU', 'CÒN MÙNG LÀ CÒN TẾT', 'Music Video • Tết Campaign', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/toJWgrs0JIU/maxresdefault.jpg" alt="Còn Mùng Là Còn Tết">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>CÒN MÙNG LÀ CÒN TẾT</h3>
+                                        <p>Music Video • Tết Campaign</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('Tr2gxTC8XHc', 'COMFORT', 'Commercial TVC', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/Tr2gxTC8XHc/maxresdefault.jpg" alt="Comfort">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>COMFORT</h3>
+                                        <p>Commercial TVC</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('MW-zRgWTITE', 'CON TRAI YÊU CON GÁI', 'MV Making • Behind The Scenes', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/MW-zRgWTITE/maxresdefault.jpg" alt="Con Trai Yêu Con Gái">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>CON TRAI YÊU CON GÁI</h3>
+                                        <p>MV Making • Behind The Scenes</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('Oo56birWVlg', 'SONY FX5', 'Cinematic Film • Camera Review', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/Oo56birWVlg/maxresdefault.jpg" alt="Sony FX5">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>SONY FX5</h3>
+                                        <p>Cinematic Film • Camera Review</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('QPxFVe5BQ5A', 'WEDDING T&J', 'Wedding Film', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/QPxFVe5BQ5A/maxresdefault.jpg" alt="Wedding T&J">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>WEDDING T&amp;J</h3>
+                                        <p>Wedding Film</p>
+                                    </div>
+                                </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('85qP1-dFp30', 'THE BERKLEY', 'Hành trình trở thành phiên bản của chính mình • SonKim Land', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/85qP1-dFp30/maxresdefault.jpg" alt="The Berkley">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>THE BERKLEY</h3>
+                                        <p>Hành trình trở thành phiên bản của chính mình • SonKim Land</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TRANG 03: SOCIAL VIDEO / SOCIAL CONTENT (9:16)
+             - GIỮ KÍCH THƯỚC CŨ (7 CỘT), NHẤN VÀO XEM TRỰC TIẾP & THU NHỎ
+             ========================================================= -->
+        <section class="screen-slide" id="section-2" data-slide="2">
+            <div class="wall-stage">
+                <div class="wall-expanded-frame">
+                    <div class="expanded-header">
+                        <h2>SOCIAL VIDEO / SOCIAL CONTENT (9:16)</h2>
+                        <span>Nhấp vào video để xem trực tiếp trong khung • Vẫn thấy toàn bộ danh sách</span>
+                    </div>
+
+                    <div class="social-workspace" id="socialWorkspace">
+                        <div class="social-focus-stage" id="socialFocusStage">
+                            <div class="focus-topbar">
+                                <div class="focus-title-group">
+                                    <h3 id="focusVideoTitle">TOMMY HILFIGER</h3>
+                                    <span id="focusVideoFolder">9:16 Vertical</span>
+                                </div>
+                                <div class="focus-actions-right">
+                                    <a id="focusSocialYtLink" href="https://www.youtube.com/shorts/wYvaw8h3z3w" target="_blank" rel="noopener" class="btn-open-yt-tab">Mở YouTube ↗</a>
+                                    <button type="button" class="btn-collapse-focus" onclick="closeSocialFocus()">Thu nhỏ ✕</button>
+                                </div>
+                            </div>
+                            <div class="focus-player-frame">
+                                <iframe id="socialFocusIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div class="social-folders-pane">
+                            <div class="social-items-grid" id="socialItemsGrid">
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('wYvaw8h3z3w', 'TOMMY HILFIGER', 'Shorts • Fashion', this))">
+                                    <img src="https://img.youtube.com/vi/wYvaw8h3z3w/hqdefault.jpg" alt="Tommy Hilfiger">
+                                    <div class="social-card-caption">
+                                        <h4>TOMMY HILFIGER</h4>
+                                        <p>Shorts • Fashion</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('WCUjU3eXFT0', 'CALVIN KLEIN', 'Shorts • Fashion', this))">
+                                    <img src="https://img.youtube.com/vi/WCUjU3eXFT0/hqdefault.jpg" alt="Calvin Klein">
+                                    <div class="social-card-caption">
+                                        <h4>CALVIN KLEIN</h4>
+                                        <p>Shorts • Fashion</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('Rr2HUJHs5Rc', 'LACOSTE', 'Shorts • Fashion', this))">
+                                    <img src="https://img.youtube.com/vi/Rr2HUJHs5Rc/hqdefault.jpg" alt="Lacoste">
+                                    <div class="social-card-caption">
+                                        <h4>LACOSTE</h4>
+                                        <p>Shorts • Fashion</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('aC7NoSrgAMc', 'GUCCI', 'Shorts • Fashion', this))">
+                                    <img src="https://img.youtube.com/vi/aC7NoSrgAMc/hqdefault.jpg" alt="Gucci">
+                                    <div class="social-card-caption">
+                                        <h4>GUCCI</h4>
+                                        <p>Shorts • Fashion</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('OAY3not9VB4', 'LV HIEUTHUHAI', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/OAY3not9VB4/hqdefault.jpg" alt="LV HIEUTHUHAI">
+                                    <div class="social-card-caption">
+                                        <h4>LV HIEUTHUHAI</h4>
+                                        <p>Shorts • Reels</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('CdAd5CifpLM', 'COMFORT HUNG HUYNH', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/CdAd5CifpLM/hqdefault.jpg" alt="Comfort Hung Huynh">
+                                    <div class="social-card-caption">
+                                        <h4>COMFORT HUNG HUYNH</h4>
+                                        <p>Shorts • Reels</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('ZIW4THr1hMg', 'T&J', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/ZIW4THr1hMg/hqdefault.jpg" alt="T&J">
+                                    <div class="social-card-caption">
+                                        <h4>T&amp;J</h4>
+                                        <p>Shorts • Reels</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('5RdFO3zKp6w', 'SOCIAL REEL 08', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="Social Reel 08">
+                                    <div class="social-card-caption">
+                                        <h4>SOCIAL REEL 08</h4>
+                                        <p>Shorts • Reels</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('Q6ba0cDEA9Q', 'SOCIAL REEL 09', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="Social Reel 09">
+                                    <div class="social-card-caption">
+                                        <h4>SOCIAL REEL 09</h4>
+                                        <p>Shorts • Reels</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             TRANG 04: BTS — CHẠY NHANH HƠN, TỰ LƯỚT LÊN/XUỐNG & KHÔNG CẮT ĐẦU/CHÂN
+             ========================================================= -->
+        <section class="screen-slide" id="section-3" data-slide="3">
+            <div class="wall-stage">
+                <div class="wall-expanded-frame">
+                    <div class="expanded-header">
+                        <h2>BTS — BEHIND THE SCENES</h2>
+                        <span>Tự động chạy • Lăn chuột hoặc vuốt dọc để tự lướt • Nhấp ảnh để phóng to</span>
+                    </div>
+
+                    <div class="bts-marquee-viewport" data-marquee="1" data-interactive="1" data-speed="1.15" data-gap="10">
+                        <div class="bts-marquee-track">
+                            <div class="bts-gallery-grid">
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_0892.jpeg'))">
+                                    <img src="IMG_0892.jpeg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_4785.jpeg'))">
+                                    <img src="IMG_4785.jpeg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_8530.jpeg'))">
+                                    <img src="IMG_8530.jpeg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_0072.jpg'))">
+                                    <img src="_MG_0072.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_9903.jpg'))">
+                                    <img src="_MG_9903.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('4e3608ffedd6e3db00e41139c57dca79.jpg'))">
+                                    <img src="4e3608ffedd6e3db00e41139c57dca79.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('31fb9863fcc573c1485e3390ed5f4491.jpg'))">
+                                    <img src="31fb9863fcc573c1485e3390ed5f4491.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('42a2b09dbe7c078e91523ea62f14d8a1.jpg'))">
+                                    <img src="42a2b09dbe7c078e91523ea62f14d8a1.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('87d699704a889bd307498d166d6584d7.jpg'))">
+                                    <img src="87d699704a889bd307498d166d6584d7.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('DSC03007.jpg'))">
+                                    <img src="DSC03007.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('DSC03025.jpg'))">
+                                    <img src="DSC03025.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('e9a6daa701936a9277cef443a1cb179c.jpg'))">
+                                    <img src="e9a6daa701936a9277cef443a1cb179c.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('fxn 2026-11-01 0802307EC556338AB1.jpg'))">
+                                    <img src="fxn 2026-11-01 0802307EC556338AB1.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_0281.jpg'))">
+                                    <img src="IMG_0281.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_6795.jpg'))">
+                                    <img src="IMG_6795.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('N1S07763 Nguyen Duy.jpg'))">
+                                    <img src="N1S07763 Nguyen Duy.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('N1S09161 Nguyen Duy.jpg'))">
+                                    <img src="N1S09161 Nguyen Duy.jpg" alt="BTS">
+                                </div>
+
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_9472.jpg'))">
+                                    <img src="_MG_9472.jpg" alt="BTS">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- POPUP MODAL XEM VIDEO -->
     <div class="modal" id="videoModal">
-        <div class="modal-box" id="modalBox">
+        <div class="modal-box" id="modalBoxContainer">
             <div class="close-btn" onclick="closeVideo()">✕</div>
             <div class="video-container">
-                <iframe id="videoIframe" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe id="videoPlayer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- POPUP MODAL XEM ẢNH BTS -->
+    <div class="modal" id="photoModal">
+        <div class="modal-box photo-modal">
+            <div class="close-btn" onclick="closePhoto()">✕</div>
+            <img id="photoModalImg" src="" alt="BTS Preview">
+        </div>
+    </div>
+
     <script>
-        function enterPortfolio() {
-            const intro = id('introScreen');
-            intro.classList.add('hidden');
-            document.body.classList.remove('intro-active');
+        const PROFILE_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+                <rect width="600" height="800" fill="#181a20"/>
+                <circle cx="300" cy="275" r="118" fill="#464b59"/>
+                <path d="M135 695 C135 520, 205 445, 300 445 C395 445, 465 520, 465 695 Z" fill="#3b404c"/>
+                <text x="300" y="758" text-anchor="middle" fill="#f7d388" font-family="sans-serif" font-size="24" font-weight="700">ĐINH NGỌC NHÃ</text>
+            </svg>
+        `);
+
+        function handleProfileFallback(img) {
+            if (!img.dataset.triedAlt) {
+                img.dataset.triedAlt = '1';
+                img.src = './DSC07937.jpg';
+            } else if (!img.dataset.usedSvg) {
+                img.dataset.usedSvg = '1';
+                img.src = PROFILE_FALLBACK_SVG;
+            }
         }
 
-        function id(name) {
-            return document.getElementById(name);
+        let currentPanel = 0;
+        const totalPanels = 4;
+        let didSwipe = false;
+
+        function isMobileViewport() {
+            return window.innerWidth <= 960;
+        }
+
+        function handleCardClick(action) {
+            if (didSwipe) {
+                didSwipe = false;
+                return;
+            }
+            action();
+        }
+
+        function syncActiveNavOnMobileScroll() {
+            if (!isMobileViewport()) return;
+            const headerOffset = 92;
+            let activeIdx = 0;
+            for (let i = 0; i < totalPanels; i++) {
+                const sec = document.getElementById(`section-${i}`);
+                if (sec && sec.getBoundingClientRect().top <= headerOffset + 40) {
+                    activeIdx = i;
+                }
+            }
+            currentPanel = activeIdx;
+            document.querySelectorAll('.nav-pill').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentPanel);
+            });
+        }
+
+        function goToSlide(index) {
+            currentPanel = Math.max(0, Math.min(totalPanels - 1, index));
+
+            document.querySelectorAll('.nav-pill').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === currentPanel);
+            });
+
+            document.querySelectorAll('.screen-slide').forEach((slide, idx) => {
+                slide.classList.toggle('is-active', idx === currentPanel);
+            });
+
+            if (currentPanel !== 1) {
+                closeFilmFocus();
+            }
+            if (currentPanel !== 2) {
+                closeSocialFocus();
+            }
+
+            if (isMobileViewport()) {
+                const target = document.getElementById(`section-${currentPanel}`);
+                if (target) {
+                    const topOffset = currentPanel === 0 ? 0 : target.offsetTop - 84;
+                    window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                }
+            } else {
+                const slider = document.getElementById('gallerySlider');
+                slider.classList.remove('is-dragging');
+                slider.style.transform = `translate3d(-${currentPanel * 100}vw, 0, 0)`;
+            }
+        }
+
+        function slidePanel(direction) {
+            goToSlide(currentPanel + direction);
+        }
+
+        /* ===== VUỐT NGANG MƯỢT, KHÔNG NHẢY CÓC, DỪNG ĐÚNG TỪNG TRANG ===== */
+        function initSwipeNavigation() {
+            const slider = document.getElementById('gallerySlider');
+            let isDown = false;
+            let isHorizontalDrag = false;
+            let startX = 0;
+            let startY = 0;
+            let deltaX = 0;
+            let rafId = null;
+
+            let wheelLocked = false;
+            let wheelUnlockTimer = null;
+
+            let mobileTouchStartY = 0;
+            let mobileTouchStartX = 0;
+            let mobileSwipeCooldown = false;
+
+            function applyDragTransform() {
+                if (!isDown || !isHorizontalDrag) return;
+                const basePx = -currentPanel * window.innerWidth;
+                const atEdge = (currentPanel === 0 && deltaX > 0) || (currentPanel === totalPanels - 1 && deltaX < 0);
+                const offsetPx = atEdge ? deltaX * 0.22 : deltaX;
+                slider.style.transform = `translate3d(${basePx + offsetPx}px, 0, 0)`;
+                rafId = null;
+            }
+
+            function finishDrag() {
+                if (!isDown) return;
+                isDown = false;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                slider.classList.remove('is-dragging');
+
+                if (isHorizontalDrag) {
+                    const distanceThreshold = Math.min(70, window.innerWidth * 0.08);
+                    if (deltaX < -distanceThreshold && currentPanel < totalPanels - 1) {
+                        goToSlide(currentPanel + 1);
+                    } else if (deltaX > distanceThreshold && currentPanel > 0) {
+                        goToSlide(currentPanel - 1);
+                    } else {
+                        goToSlide(currentPanel);
+                    }
+                }
+
+                isHorizontalDrag = false;
+                deltaX = 0;
+                setTimeout(() => { didSwipe = false; }, 60);
+            }
+
+            slider.addEventListener('pointerdown', (e) => {
+                if (isMobileViewport()) return;
+                if (e.button !== undefined && e.button !== 0) return;
+                if (e.target.closest('a, button, iframe')) return;
+                isDown = true;
+                isHorizontalDrag = false;
+                didSwipe = false;
+                startX = e.clientX;
+                startY = e.clientY;
+                deltaX = 0;
+            });
+
+            document.addEventListener('pointermove', (e) => {
+                if (!isDown || isMobileViewport()) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+
+                if (!isHorizontalDrag) {
+                    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+                        isHorizontalDrag = true;
+                        didSwipe = true;
+                        slider.classList.add('is-dragging');
+                    } else if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) {
+                        isDown = false;
+                        return;
+                    }
+                }
+
+                if (isHorizontalDrag) {
+                    deltaX = dx;
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(applyDragTransform);
+                    }
+                }
+            });
+
+            document.addEventListener('pointerup', finishDrag);
+            document.addEventListener('pointercancel', finishDrag);
+
+            /* Trackpad hai ngón: bắt đúng 1 lần vuốt, dừng hẳn khi hết quán tính */
+            window.addEventListener('wheel', (e) => {
+                if (isMobileViewport()) return;
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 6) {
+                    e.preventDefault();
+
+                    clearTimeout(wheelUnlockTimer);
+                    wheelUnlockTimer = setTimeout(() => {
+                        wheelLocked = false;
+                    }, 160);
+
+                    if (!wheelLocked && Math.abs(e.deltaX) > 18) {
+                        wheelLocked = true;
+                        if (e.deltaX > 0) slidePanel(1);
+                        else slidePanel(-1);
+                    }
+                }
+            }, { passive: false });
+
+            /* Điện thoại: vuốt lên/xuống để chuyển mục */
+            slider.addEventListener('touchstart', (e) => {
+                if (!isMobileViewport() || !e.touches.length) return;
+                mobileTouchStartY = e.touches[0].clientY;
+                mobileTouchStartX = e.touches[0].clientX;
+            }, { passive: true });
+
+            slider.addEventListener('touchend', (e) => {
+                if (!isMobileViewport() || mobileSwipeCooldown || !e.changedTouches.length) return;
+                const endY = e.changedTouches[0].clientY;
+                const endX = e.changedTouches[0].clientX;
+                const dy = mobileTouchStartY - endY;
+                const dx = Math.abs(mobileTouchStartX - endX);
+
+                if (dx < 55 && Math.abs(dy) > 95) {
+                    const atTop = window.scrollY <= 4;
+                    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+                    if (dy > 95 && atBottom && currentPanel < totalPanels - 1) {
+                        mobileSwipeCooldown = true;
+                        goToSlide(currentPanel + 1);
+                        setTimeout(() => { mobileSwipeCooldown = false; }, 500);
+                    } else if (dy < -95 && atTop && currentPanel > 0) {
+                        mobileSwipeCooldown = true;
+                        goToSlide(currentPanel - 1);
+                        setTimeout(() => { mobileSwipeCooldown = false; }, 500);
+                    }
+                }
+            }, { passive: true });
+
+            window.addEventListener('scroll', syncActiveNavOnMobileScroll, { passive: true });
+        }
+
+        /* ===== CHẠY VÒNG LẶP TỰ ĐỘNG + CHO PHÉP KHÁCH TỰ LƯỚT LÊN/XUỐNG TRÊN BTS ===== */
+        function initInfiniteOneWayMarquee() {
+            const viewports = document.querySelectorAll('[data-marquee="1"]');
+            viewports.forEach(vp => {
+                const track = vp.firstElementChild;
+                if (!track || track.children.length === 0) return;
+
+                const firstSet = track.children[0];
+                const cloneSet = firstSet.cloneNode(true);
+                track.appendChild(cloneSet);
+
+                let offset = 0;
+                let paused = false;
+                let resumeTimer = null;
+                const speed = parseFloat(vp.dataset.speed || '0.5');
+                const gapPx = parseFloat(vp.dataset.gap || '5');
+                const isInteractive = vp.dataset.interactive === '1';
+
+                function normalizeOffset(loopHeight) {
+                    if (loopHeight <= 10) return;
+                    while (offset >= loopHeight) offset -= loopHeight;
+                    while (offset < 0) offset += loopHeight;
+                }
+
+                function pauseTemporarily(delayMs = 2200) {
+                    paused = true;
+                    clearTimeout(resumeTimer);
+                    resumeTimer = setTimeout(() => {
+                        paused = false;
+                    }, delayMs);
+                }
+
+                vp.addEventListener('mouseenter', () => {
+                    if (!isInteractive) paused = true;
+                });
+                vp.addEventListener('mouseleave', () => {
+                    if (!isInteractive) paused = false;
+                });
+
+                if (isInteractive) {
+                    vp.addEventListener('wheel', (e) => {
+                        if (isMobileViewport()) return;
+                        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const loopHeight = firstSet.offsetHeight + gapPx;
+                            offset += e.deltaY * 0.65;
+                            normalizeOffset(loopHeight);
+                            track.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                            pauseTemporarily(2400);
+                        }
+                    }, { passive: false });
+
+                    let vDragging = false;
+                    let vStartY = 0;
+                    let vStartOffset = 0;
+
+                    vp.addEventListener('pointerdown', (e) => {
+                        if (isMobileViewport()) return;
+                        vDragging = true;
+                        vStartY = e.clientY;
+                        vStartOffset = offset;
+                        pauseTemporarily(2600);
+                    });
+
+                    document.addEventListener('pointermove', (e) => {
+                        if (!vDragging || isMobileViewport()) return;
+                        const dy = e.clientY - vStartY;
+                        if (Math.abs(dy) > 4) {
+                            didSwipe = true;
+                            const loopHeight = firstSet.offsetHeight + gapPx;
+                            offset = vStartOffset - dy;
+                            normalizeOffset(loopHeight);
+                            track.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                            pauseTemporarily(2600);
+                        }
+                    });
+
+                    document.addEventListener('pointerup', () => {
+                        if (vDragging) {
+                            vDragging = false;
+                            setTimeout(() => { didSwipe = false; }, 60);
+                        }
+                    });
+                }
+
+                vp.addEventListener('touchstart', () => { pauseTemporarily(2400); }, { passive: true });
+
+                function tick() {
+                    const loopHeight = firstSet.offsetHeight + gapPx;
+                    if (!paused && loopHeight > 10 && !isMobileViewport()) {
+                        offset += speed;
+                        normalizeOffset(loopHeight);
+                        track.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                    } else if (isMobileViewport()) {
+                        track.style.transform = 'none';
+                    }
+                    requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            });
+        }
+
+        /* ===== TRANG 02: THU NHỎ & PHÁT VIDEO 16:9 NGAY TRONG KHUNG ===== */
+        function focusFilmVideo(videoId, title, subtitle, cardEl) {
+            const workspace = document.getElementById('filmWorkspace');
+            const iframe = document.getElementById('filmFocusIframe');
+            const ytLink = document.getElementById('focusFilmYtLink');
+
+            document.getElementById('focusFilmTitle').textContent = title;
+            document.getElementById('focusFilmSubtitle').textContent = subtitle;
+            ytLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+
+            iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+            workspace.classList.add('is-focused');
+
+            document.querySelectorAll('#filmItemsGrid .ws-project-card').forEach(c => c.classList.remove('active-video'));
+            if (cardEl) cardEl.classList.add('active-video');
+
+            if (isMobileViewport()) {
+                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function closeFilmFocus() {
+            const workspace = document.getElementById('filmWorkspace');
+            const iframe = document.getElementById('filmFocusIframe');
+            iframe.src = '';
+            workspace.classList.remove('is-focused');
+            document.querySelectorAll('#filmItemsGrid .ws-project-card').forEach(c => c.classList.remove('active-video'));
+        }
+
+        /* ===== TRANG 03: NHẤN VÀO XEM VIDEO 9:16 TRỰC TIẾP & THU NHỎ ===== */
+        function focusSocialVideo(videoId, title, subtitle, cardEl) {
+            const workspace = document.getElementById('socialWorkspace');
+            const iframe = document.getElementById('socialFocusIframe');
+            const ytLink = document.getElementById('focusSocialYtLink');
+
+            document.getElementById('focusVideoTitle').textContent = title;
+            document.getElementById('focusVideoFolder').textContent = subtitle;
+            ytLink.href = `https://www.youtube.com/shorts/${videoId}`;
+
+            iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
+            workspace.classList.add('is-focused');
+
+            document.querySelectorAll('.social-video-card').forEach(c => c.classList.remove('active-video'));
+            if (cardEl) cardEl.classList.add('active-video');
+
+            if (isMobileViewport()) {
+                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function closeSocialFocus() {
+            const workspace = document.getElementById('socialWorkspace');
+            const iframe = document.getElementById('socialFocusIframe');
+            iframe.src = '';
+            workspace.classList.remove('is-focused');
+            document.querySelectorAll('.social-video-card').forEach(c => c.classList.remove('active-video'));
         }
 
         function openVideo(videoId, isPortrait = false) {
-            const modal = id('videoModal');
-            const modalBox = id('modalBox');
-            const iframe = id('videoIframe');
+            const modal = document.getElementById('videoModal');
+            const box = document.getElementById('modalBoxContainer');
+            const player = document.getElementById('videoPlayer');
 
             if (isPortrait) {
-                modalBox.classList.add('portrait-modal');
+                box.classList.add('portrait-modal');
             } else {
-                modalBox.classList.remove('portrait-modal');
+                box.classList.remove('portrait-modal');
             }
 
-            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            player.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
             modal.style.display = 'flex';
         }
 
         function closeVideo() {
-            const modal = id('videoModal');
-            const iframe = id('videoIframe');
-            iframe.src = '';
+            const modal = document.getElementById('videoModal');
+            const player = document.getElementById('videoPlayer');
+            player.src = '';
             modal.style.display = 'none';
         }
 
-        window.onclick = function(e) {
-            const modal = id('videoModal');
-            if (e.target === modal) {
-                closeVideo();
-            }
+        function openPhoto(src) {
+            const modal = document.getElementById('photoModal');
+            document.getElementById('photoModalImg').src = src;
+            modal.style.display = 'flex';
+        }
 
-            const intro = id('introScreen');
-            if (e.target === intro && !intro.classList.contains('hidden')) {
-                enterPortfolio();
+        function closePhoto() {
+            const modal = document.getElementById('photoModal');
+            document.getElementById('photoModalImg').src = '';
+            modal.style.display = 'none';
+        }
+
+        window.addEventListener('resize', () => {
+            const slider = document.getElementById('gallerySlider');
+            if (isMobileViewport()) {
+                slider.style.transform = 'none';
+            } else {
+                slider.style.transform = `translate3d(-${currentPanel * 100}vw, 0, 0)`;
             }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (!isMobileViewport()) {
+                if (e.key === 'ArrowRight') slidePanel(1);
+                if (e.key === 'ArrowLeft') slidePanel(-1);
+            }
+            if (e.key === 'Escape') {
+                closeVideo();
+                closePhoto();
+                closeFilmFocus();
+                closeSocialFocus();
+            }
+        });
+
+        window.onclick = function(event) {
+            const videoModal = document.getElementById('videoModal');
+            const photoModal = document.getElementById('photoModal');
+            if (event.target === videoModal) closeVideo();
+            if (event.target === photoModal) closePhoto();
         };
+
+        initSwipeNavigation();
+        initInfiniteOneWayMarquee();
     </script>
 </body>
 </html>
