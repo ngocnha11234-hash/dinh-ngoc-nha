@@ -807,6 +807,7 @@
         .bts-gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            grid-auto-flow: dense;
             gap: 10px;
             align-content: start;
         }
@@ -821,6 +822,10 @@
             align-items: center;
             justify-content: center;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bts-photo-card.is-broken {
+            display: none !important;
         }
 
         .bts-photo-card:hover {
@@ -948,6 +953,12 @@
                 height: auto;
                 overscroll-behavior-y: contain;
                 -webkit-overflow-scrolling: touch;
+            }
+
+            /* Ẩn 2 khung tranh hai bên ở Trang 01 khi xem trên điện thoại */
+            #section-0 .slot-left,
+            #section-0 .slot-right {
+                display: none !important;
             }
 
             .top-bar {
@@ -1264,6 +1275,7 @@
 
             .bts-gallery-grid {
                 grid-template-columns: repeat(2, 1fr);
+                grid-auto-flow: dense;
                 gap: 8px;
             }
 
@@ -1358,6 +1370,9 @@
                                 <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('85qP1-dFp30'))">
                                     <img src="https://img.youtube.com/vi/85qP1-dFp30/maxresdefault.jpg" alt="The Berkley">
                                 </div>
+                                <div class="pure-thumb-item" onclick="handleCardClick(() => openVideo('CW1pkNhgRAo'))">
+                                    <img src="https://img.youtube.com/vi/CW1pkNhgRAo/hqdefault.jpg" alt="WEEDING T.SON & N.LOC">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1413,10 +1428,10 @@
                                     <img src="https://img.youtube.com/vi/ZIW4THr1hMg/hqdefault.jpg" alt="T&J">
                                 </div>
                                 <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('5RdFO3zKp6w', true))">
-                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="Social Short 5RdFO3zKp6w">
+                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="WEEDING T.SON & N.LOC">
                                 </div>
                                 <div class="pure-v-tile" onclick="handleCardClick(() => openVideo('Q6ba0cDEA9Q', true))">
-                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="Social Short Q6ba0cDEA9Q">
+                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="WEEDING H&N">
                                 </div>
                             </div>
                         </div>
@@ -1606,6 +1621,16 @@
                                         <p>Hành trình trở thành phiên bản của chính mình • SonKim Land</p>
                                     </div>
                                 </div>
+
+                                <div class="ws-project-card" onclick="handleCardClick(() => focusFilmVideo('CW1pkNhgRAo', 'WEEDING T.SON & N.LOC', 'Wedding Film • Film', this))">
+                                    <div class="ws-card-thumb">
+                                        <img src="https://img.youtube.com/vi/CW1pkNhgRAo/hqdefault.jpg" alt="WEEDING T.SON & N.LOC">
+                                    </div>
+                                    <div class="ws-card-info">
+                                        <h3>WEEDING T.SON &amp; N.LOC</h3>
+                                        <p>Wedding Film • Film</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1700,18 +1725,18 @@
                                     </div>
                                 </div>
 
-                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('5RdFO3zKp6w', 'SOCIAL REEL 08', 'Shorts • Reels', this))">
-                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="Social Reel 08">
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('5RdFO3zKp6w', 'WEEDING T.SON & N.LOC', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/5RdFO3zKp6w/hqdefault.jpg" alt="WEEDING T.SON & N.LOC">
                                     <div class="social-card-caption">
-                                        <h4>SOCIAL REEL 08</h4>
+                                        <h4>WEEDING T.SON &amp; N.LOC</h4>
                                         <p>Shorts • Reels</p>
                                     </div>
                                 </div>
 
-                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('Q6ba0cDEA9Q', 'SOCIAL REEL 09', 'Shorts • Reels', this))">
-                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="Social Reel 09">
+                                <div class="social-video-card" onclick="handleCardClick(() => focusSocialVideo('Q6ba0cDEA9Q', 'WEEDING H&N', 'Shorts • Reels', this))">
+                                    <img src="https://img.youtube.com/vi/Q6ba0cDEA9Q/hqdefault.jpg" alt="WEEDING H&N">
                                     <div class="social-card-caption">
-                                        <h4>SOCIAL REEL 09</h4>
+                                        <h4>WEEDING H&amp;N</h4>
                                         <p>Shorts • Reels</p>
                                     </div>
                                 </div>
@@ -1735,77 +1760,73 @@
 
                     <div class="bts-marquee-viewport" data-marquee="1" data-interactive="1" data-speed="1.15" data-gap="10">
                         <div class="bts-marquee-track">
-                            <div class="bts-gallery-grid">
+                            <div class="bts-gallery-grid" id="btsGalleryGrid">
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_0892.jpeg'))">
-                                    <img src="IMG_0892.jpeg" alt="BTS">
+                                    <img src="IMG_0892.jpeg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_4785.jpeg'))">
-                                    <img src="IMG_4785.jpeg" alt="BTS">
+                                    <img src="IMG_4785.jpeg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_8530.jpeg'))">
-                                    <img src="IMG_8530.jpeg" alt="BTS">
+                                    <img src="IMG_8530.jpeg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
-                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_0072.jpg'))">
-                                    <img src="_MG_0072.jpg" alt="BTS">
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('MG_0072_2.jpg'))">
+                                    <img src="MG_0072_2.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
-                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_9903.jpg'))">
-                                    <img src="_MG_9903.jpg" alt="BTS">
+                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('MG_9903_2.jpg'))">
+                                    <img src="MG_9903_2.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('4e3608ffedd6e3db00e41139c57dca79.jpg'))">
-                                    <img src="4e3608ffedd6e3db00e41139c57dca79.jpg" alt="BTS">
+                                    <img src="4e3608ffedd6e3db00e41139c57dca79.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('31fb9863fcc573c1485e3390ed5f4491.jpg'))">
-                                    <img src="31fb9863fcc573c1485e3390ed5f4491.jpg" alt="BTS">
+                                    <img src="31fb9863fcc573c1485e3390ed5f4491.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('42a2b09dbe7c078e91523ea62f14d8a1.jpg'))">
-                                    <img src="42a2b09dbe7c078e91523ea62f14d8a1.jpg" alt="BTS">
+                                    <img src="42a2b09dbe7c078e91523ea62f14d8a1.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('87d699704a889bd307498d166d6584d7.jpg'))">
-                                    <img src="87d699704a889bd307498d166d6584d7.jpg" alt="BTS">
+                                    <img src="87d699704a889bd307498d166d6584d7.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('DSC03007.jpg'))">
-                                    <img src="DSC03007.jpg" alt="BTS">
+                                    <img src="DSC03007.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('DSC03025.jpg'))">
-                                    <img src="DSC03025.jpg" alt="BTS">
+                                    <img src="DSC03025.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('e9a6daa701936a9277cef443a1cb179c.jpg'))">
-                                    <img src="e9a6daa701936a9277cef443a1cb179c.jpg" alt="BTS">
+                                    <img src="e9a6daa701936a9277cef443a1cb179c.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('fxn 2026-11-01 0802307EC556338AB1.jpg'))">
-                                    <img src="fxn 2026-11-01 0802307EC556338AB1.jpg" alt="BTS">
+                                    <img src="fxn 2026-11-01 0802307EC556338AB1.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_0281.jpg'))">
-                                    <img src="IMG_0281.jpg" alt="BTS">
+                                    <img src="IMG_0281.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('IMG_6795.jpg'))">
-                                    <img src="IMG_6795.jpg" alt="BTS">
+                                    <img src="IMG_6795.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('N1S07763 Nguyen Duy.jpg'))">
-                                    <img src="N1S07763 Nguyen Duy.jpg" alt="BTS">
+                                    <img src="N1S07763 Nguyen Duy.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
 
                                 <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('N1S09161 Nguyen Duy.jpg'))">
-                                    <img src="N1S09161 Nguyen Duy.jpg" alt="BTS">
-                                </div>
-
-                                <div class="bts-photo-card" onclick="handleCardClick(() => openPhoto('_MG_9472.jpg'))">
-                                    <img src="_MG_9472.jpg" alt="BTS">
+                                    <img src="N1S09161 Nguyen Duy.jpg" alt="BTS" onerror="handleBtsImgError(this)">
                                 </div>
                             </div>
                         </div>
@@ -1851,6 +1872,24 @@
             } else if (!img.dataset.usedSvg) {
                 img.dataset.usedSvg = '1';
                 img.src = PROFILE_FALLBACK_SVG;
+            }
+        }
+
+        function handleBtsImgError(img) {
+            const rawSrc = img.getAttribute('src') || '';
+            if (!img.dataset.triedAlt) {
+                img.dataset.triedAlt = '1';
+                if (rawSrc.endsWith('.jpg')) {
+                    img.src = rawSrc.slice(0, -4) + '.jpeg';
+                    return;
+                } else if (rawSrc.endsWith('.jpeg')) {
+                    img.src = rawSrc.slice(0, -5) + '.jpg';
+                    return;
+                }
+            }
+            const card = img.closest('.bts-photo-card');
+            if (card) {
+                card.classList.add('is-broken');
             }
         }
 
