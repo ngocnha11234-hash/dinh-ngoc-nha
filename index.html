@@ -942,9 +942,18 @@
         }
 
         /* =========================================================
-           ĐIỆN THOẠI (<= 960PX): VUỐT LÊN/XUỐNG, VỪA KHUNG KHÔNG BỊ CẮT
+           ĐIỆN THOẠI (<= 1024PX): VUỐT LÊN/XUỐNG, ẨN 2 KHUNG BÊN TRANG 1,
+           VIDEO DỌC TO RÕ & KHÔNG DÙNG HIỆU ỨNG
            ========================================================= */
-        @media (max-width: 960px) {
+        @media (max-width: 1024px) {
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+
             html, body {
                 width: 100%;
                 max-width: 100vw;
@@ -955,10 +964,17 @@
                 -webkit-overflow-scrolling: touch;
             }
 
-            /* Ẩn 2 khung tranh hai bên ở Trang 01 khi xem trên điện thoại */
+            /* Ẩn hoàn toàn 2 khung tranh bên trái và phải ở Trang 01 trên điện thoại */
             #section-0 .slot-left,
-            #section-0 .slot-right {
+            #section-0 .slot-right,
+            .slot-left,
+            .slot-right {
                 display: none !important;
+                visibility: hidden !important;
+                width: 0 !important;
+                height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
 
             .top-bar {
@@ -971,8 +987,7 @@
                 padding: 8px 10px;
                 gap: 6px;
                 flex-wrap: wrap;
-                background: rgba(12, 13, 16, 0.94);
-                backdrop-filter: blur(8px);
+                background: #0c0d10;
             }
 
             .brand-mark {
@@ -996,6 +1011,13 @@
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
+            }
+
+            .nav-pill.active,
+            .nav-pill:hover {
+                background: var(--accent-warm);
+                color: #111215;
+                border-color: var(--accent-warm);
             }
 
             .fixed-gallery-room img {
@@ -1050,12 +1072,13 @@
                 min-height: 0;
                 max-height: none;
                 transform: none;
-                background: rgba(246, 245, 242, 0.95);
+                background: #f5f4f0;
                 border-radius: 10px;
                 overflow: visible;
             }
 
             .slot-center {
+                display: flex !important;
                 order: -2;
                 padding: 10px;
             }
@@ -1115,11 +1138,6 @@
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-            }
-
-            .slot-left,
-            .slot-right {
-                padding: 10px;
             }
 
             .infinite-marquee-viewport,
@@ -1229,14 +1247,35 @@
                 aspect-ratio: 16 / 9;
             }
 
+            /* Khung video dọc (9:16) to rõ trên điện thoại */
             .focus-player-frame {
-                height: 360px;
+                width: 100%;
+                height: 74vh;
+                min-height: 460px;
+                max-height: 82vh;
+            }
+
+            .focus-player-frame iframe {
+                width: 100%;
+                height: 100%;
+                max-width: 100%;
+                aspect-ratio: 9 / 16;
             }
 
             .ws-static-grid,
             .film-workspace.is-focused .ws-static-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 8px;
+            }
+
+            .ws-project-card:hover,
+            .social-video-card:hover,
+            .bts-photo-card:hover,
+            .pure-thumb-item:hover img,
+            .pure-v-tile:hover img,
+            .ws-project-card:hover .ws-card-thumb img,
+            .bts-photo-card:hover img {
+                transform: none !important;
             }
 
             .ws-card-info {
@@ -1898,7 +1937,7 @@
         let didSwipe = false;
 
         function isMobileViewport() {
-            return window.innerWidth <= 960;
+            return window.innerWidth <= 1024;
         }
 
         function handleCardClick(action) {
@@ -1947,7 +1986,7 @@
                 const target = document.getElementById(`section-${currentPanel}`);
                 if (target) {
                     const topOffset = currentPanel === 0 ? 0 : target.offsetTop - 84;
-                    window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+                    window.scrollTo({ top: Math.max(0, topOffset), behavior: 'auto' });
                 }
             } else {
                 const slider = document.getElementById('gallerySlider');
@@ -2221,7 +2260,7 @@
             if (cardEl) cardEl.classList.add('active-video');
 
             if (isMobileViewport()) {
-                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                workspace.scrollIntoView({ behavior: 'auto', block: 'start' });
             }
         }
 
@@ -2250,7 +2289,7 @@
             if (cardEl) cardEl.classList.add('active-video');
 
             if (isMobileViewport()) {
-                workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                workspace.scrollIntoView({ behavior: 'auto', block: 'start' });
             }
         }
 
